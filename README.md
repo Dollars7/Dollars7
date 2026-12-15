@@ -1,138 +1,66 @@
-# Hi, I'm Allan Pei 👋
+# Allan Pei
 
-**Software Engineer — backend systems by day, rendering and interactive tools by night.**
+**Backend Software Engineer** · `Java` `Spring Boot` `MySQL` `Redis` `AWS`
 
-At **Polainco** I own the order-ingestion and inventory-sync backend for a live-commerce operation: **Java, Spring Boot, MySQL, Redis, AWS**, end-to-end from schema to deploy.
+[LinkedIn](https://www.linkedin.com/in/ailun-pei/) · [Space Capsule Portfolio](https://dollars7.github.io/) · [Email](mailto:dollars7allen@gmail.com)
 
-Outside of work I build things that run in a browser — learning tools, shader playgrounds, audio visualizers. Everything below is live, not a screenshot.
+At **Polainco**, I build services that keep orders and inventory in sync across TikTok Shop, web, and retail. My webhook handlers use event IDs to catch retries and check order status changes so late updates can’t undo newer ones.
 
-Before software engineering I studied ceramic sculpture and worked in professional design in Shanghai. It still shows up in how I build: I care about the seams, the feedback loop, and whether the thing feels good to use.
+I studied ceramic sculpture before earning my BS and MS in computer science at **Arizona State University**. In my [WebGL playground](https://dollars7.github.io/WebGL-Shader-Playground/), switch from **Clay** to **Ceramic** to see how a few lines of GLSL change the way a surface catches light.
 
-- 🎓 B.S. / M.S. in Computer Science, Arizona State University
-- 🌏 Bilingual — Chinese & English
-- 💡 Backend systems · full-stack product work · real-time graphics
+## Selected projects
 
-<div align="center">
-  
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ailun-pei)
-[![Portfolio](https://img.shields.io/badge/Portfolio-111827?style=for-the-badge&logo=githubpages&logoColor=white)](https://dollars7.github.io/)
-[![SWE Resume](https://img.shields.io/badge/Resume-1D9BF0?style=for-the-badge&logo=readthedocs&logoColor=white)](https://dollars7.github.io/resume/SWE/Ailun_s_SWE_Resume.pdf)
-[![Game Resume](https://img.shields.io/badge/Graphics_Resume-8E44AD?style=for-the-badge&logo=unity&logoColor=white)](https://dollars7.github.io/resume/Game/Ailun_s_Game_Resume.pdf)
+| Project | What it does | Inside the code |
+| :--- | :--- | :--- |
+| [**NoteFlow Agent**](https://github.com/Dollars7/NoteFlow-Agent-Hackathon-2026) | Revises a study plan based on what the learner recalls. Pub/Sub sends longer analyses to a Cloud Run worker. | [Background worker](https://github.com/Dollars7/NoteFlow-Agent-Hackathon-2026/blob/f9d04a01ea4df397948e1057739fc87081197e0d/hackathon-agent/background-worker.mjs#L28-L66) |
+| [**Music Visualizer Studio**](https://github.com/Dollars7/music-visualizer-studio) | Uses `AudioWorklet` to analyze local audio off the UI thread and `MediaRecorder` to export the animation with sound. | [Audio analysis](https://github.com/Dollars7/music-visualizer-studio/blob/81f6e79cf47637f1e67ff039b5d88bf5622b593c/src/audio/worklets/audio-feature-processor.ts#L22-L96) · [Video export](https://github.com/Dollars7/music-visualizer-studio/blob/81f6e79cf47637f1e67ff039b5d88bf5622b593c/src/export/recordVisualization.ts#L53-L68) |
+| [**WebGL Shader Playground**](https://github.com/Dollars7/WebGL-Shader-Playground) | Compares nine GLSL shading models on the same mesh with interactive lighting controls. | [Shader presets](https://github.com/Dollars7/WebGL-Shader-Playground/blob/24287de9cd069a3b7ea74f981304a0c2c0d060aa/src/core/ShaderManager.js#L21-L41) |
+| [**Space Capsule**](https://github.com/Dollars7/dollars7.github.io) | Presents my projects on an animated screen inside a Three.js space capsule. | [Canvas texture](https://github.com/Dollars7/dollars7.github.io/blob/cfd657965ee45f0bcf1bbd58a0616b7d892b6d12/index.html#L1743-L1767) |
 
-</div>
+## Code notes
 
----
+<details open>
+<summary><strong>NoteFlow Agent · How do I keep a history of plan changes?</strong></summary>
 
-## Selected Work
+The next session reads the current plan. To preserve its history, I update that document and create a separate revision in the same Firestore batch. Both writes succeed or fail together.
 
-Three projects, all deployed and running.
+```ts
+const batch = firestore.batch();
+batch.set(currentRef, payload, {merge: true});
+batch.create(versionRef, payload);
+await batch.commit();
+```
 
-### 🧠 [NoteFlow](https://github.com/Dollars7/NoteFlow) · [Live](ADD_URL)
+[Read the persistence code](https://github.com/Dollars7/NoteFlow-Agent-Hackathon-2026/blob/f9d04a01ea4df397948e1057739fc87081197e0d/hackathon-agent/agent.ts#L152-L175)
 
-A retention-first learning app. Turns Markdown notes into retrieval cards and decides what you should review next.
+</details>
 
-`React` `TypeScript` `Cloudflare Workers` `D1`
+<details>
+<summary><strong>Music Visualizer Studio · How do I test onset detection?</strong></summary>
 
-Built the scheduling engine and the edge data layer — [ADD: e.g. sub-100ms card retrieval, N cards scheduled across M decks]. The interesting problem isn't storing notes, it's deciding what's worth resurfacing.
+I feed the analyzer silence followed by two identical frames of a 1 kHz tone. The first frame should trigger an onset. The steady second frame should not trigger another one.
 
----
+[See the test case](https://github.com/Dollars7/music-visualizer-studio/blob/81f6e79cf47637f1e67ff039b5d88bf5622b593c/src/audio/features/AudioFeatureExtractor.test.ts#L45-L57)
 
-### ✨ [WebGL Shader Playground](https://github.com/Dollars7/WebGL-Shader-Playground) · [Live](ADD_URL)
+</details>
 
-Real-time shader playground with custom GLSL pipelines, material controls, and dynamic lighting. Holds 60fps with live recompilation.
+<details>
+<summary><strong>WebGL · What makes the ceramic surface look glazed?</strong></summary>
 
-`WebGL` `GLSL` `JavaScript`
+The clay shader uses ambient and diffuse light. The ceramic shader adds a specular highlight that changes with the viewing angle.
 
-Wrote the render loop, the uniform binding layer, and the shader hot-reload path — including the part nobody enjoys, which is surfacing GLSL compile errors in a way that's actually readable.
+```diff
+- gl_FragColor = vec4(toneMap(ambient + diffuse), 1.0);
++ gl_FragColor = vec4(toneMap(ambient + diffuse + specular), 1.0);
+```
 
----
+[Clay shader](https://github.com/Dollars7/WebGL-Shader-Playground/blob/24287de9cd069a3b7ea74f981304a0c2c0d060aa/src/shaders/clay.frag#L15-L22) · [Ceramic shader](https://github.com/Dollars7/WebGL-Shader-Playground/blob/24287de9cd069a3b7ea74f981304a0c2c0d060aa/src/shaders/ceramic.frag#L15-L33)
 
-### 🎵 [Music Visualizer Studio](https://github.com/Dollars7/music-visualizer-studio) · [Live](ADD_URL)
+</details>
 
-Real-time audio visualization: browser-side WebGL rendering wired to an FFmpeg media-processing pipeline.
+## More work
 
-`WebGL` `GLSL` `JavaScript` `FFmpeg`
-
-FFT analysis feeding shader uniforms every frame, with an offline export path for rendering to video. Getting audio and video to agree on what "now" means was most of the work.
-
----
-
-## 🧪 Lab
-
-Smaller builds and experiments. I make things to understand them — some grow into the projects above, some stay here.
-
-| Project | What's in it | Stack |
-|---|---|---|
-| 🫧 **[MonoGame Dev Suite](ADD_URL)** | 2D/3D prototypes with custom physics, particle systems, and compute-shader experiments | `MonoGame` `C#` |
-| 🔵 **[Spherical Conformal Mesh Parameterization](https://github.com/Dollars7/Spherical-Conformal-Parameterization-of-3D-Meshes)** | Geometry-processing pipeline using the Laplace–Beltrami operator and harmonic-energy optimization for genus-0 meshes | `Python` `NumPy` `SciPy` |
-| 📱 **[Daily Activity Monitoring System](https://github.com/Dollars7/Daily-Activity-Monitoring-System)** | Native iOS app for tracking daily activity patterns and visualizing behavioral data | `Swift` `iOS` |
-
----
-
-## Stack
-
-<table>
-  <tr>
-    <td>💻 <strong>Languages</strong></td>
-    <td>C#, C++, Python, JavaScript, TypeScript, HLSL, GLSL, Java, Bash, Swift, Kotlin</td>
-  </tr>
-  <tr>
-    <td>🎮 <strong>Game & Graphics</strong></td>
-    <td>Unity, MonoGame, WebGL, OpenGL, DirectX, Unreal Engine, GLSL, Shader Graph</td>
-  </tr>
-  <tr>
-    <td>🧠 <strong>Creative & 3D Tools</strong></td>
-    <td>Blender, Cinema 4D, Adobe Photoshop, Illustrator, After Effects, Substance Painter, Figma</td>
-  </tr>
-  <tr>
-    <td>🎨 <strong>Frontend & UI</strong></td>
-    <td>React, HTML/CSS, JavaScript, TypeScript, Three.js, UIKit, UI/UX Prototyping</td>
-  </tr>
-  <tr>
-    <td>🛠️ <strong>Dev Tools</strong></td>
-    <td>Git (CLI & GUI), Linux, Visual Studio, Xcode, VS Code, Docker, AWS</td>
-  </tr>
-  <tr>
-    <td>📦 <strong>Backend & Data</strong></td>
-    <td>Node.js, Flask, FastAPI, RESTful API, MySQL, JSON, pandas</td>
-  </tr>
-  <tr>
-    <td>🚀 <strong>Core Skills</strong></td>
-    <td>Object-Oriented Design, Shader Programming, Real-time Rendering, Cross-Platform Dev</td>
-  </tr>
-  <tr>
-    <td>🤝 <strong>Collaboration</strong></td>
-    <td>Art–Engineering Integration, Visual Communication, Mentorship, Team-based Design</td>
-  </tr>
-</table>
-
-
----
-
-## 🔥 GitHub Activity
-
-<div align="center">
-  <img
-    height="160"
-    src="https://github-stats-extended.vercel.app/api?username=Dollars7&show_icons=true&theme=github_dark&hide_rank=true&hide_border=true"
-    alt="Dollars7 GitHub Stats"
-  />
-  <img
-    height="160"
-    src="https://github-stats-extended.vercel.app/api/top-langs?username=Dollars7&layout=compact&theme=github_dark&hide_border=true"
-    alt="Dollars7 Top Languages"
-  />
-</div>
-
-## 📈 Contribution Calendar
-<div align="center">
-  <img src="https://ghchart.rshah.org/239a3b/Dollars7" alt="Dollars7's Contributions">
-</div>
-
----
-
-## Contact
-
-[Portfolio](https://dollars7.github.io/) ·
-[LinkedIn](https://www.linkedin.com/in/ailun-pei) ·
-[Email](mailto:dollars7allen@gmail.com)
+- [NoteFlow](https://github.com/Dollars7/NoteFlow) · The original Markdown study app. Its [ranking function](https://github.com/Dollars7/NoteFlow/blob/85759e99b52e8c51ecbd834e8a0f329000d139f7/lib/flow-engine.ts#L279-L330) chooses what to review next.
+- [Spherical mesh parameterization](https://github.com/Dollars7/Spherical-Conformal-Parameterization-of-3D-Meshes) · A Python pipeline that maps a closed genus-zero mesh to a sphere by minimizing harmonic energy.
+- [UpsideDown](https://www.youtube.com/watch?v=Z3AwuDivoNo) · Gameplay video of my GameMaker platformer. Switch between light and dark versions of a level to solve puzzles.
+- [Daily Activity Monitor](https://github.com/Dollars7/Daily-Activity-Monitoring-System) · A SwiftUI app for logging activity and summarizing it over a date range.
