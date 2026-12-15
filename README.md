@@ -1,28 +1,75 @@
-# Allan Pei
+<h1 align="center"><samp>allan@tempe:~$ whoami ▍</samp></h1>
 
-**Backend Software Engineer** · `Java` `Spring Boot` `MySQL` `Redis` `AWS`
+<p align="center">
+  <a href="#projects"><kbd>cd projects</kbd></a> &nbsp;
+  <a href="https://dollars7.github.io/"><kbd>./portfolio</kbd></a> &nbsp;
+  <a href="https://www.linkedin.com/in/ailun-pei/"><kbd>./linkedin</kbd></a> &nbsp;
+  <a href="mailto:dollars7allen@gmail.com"><kbd>./email</kbd></a>
+</p>
 
-[LinkedIn](https://www.linkedin.com/in/ailun-pei/) · [Space Capsule Portfolio](https://dollars7.github.io/) · [Email](mailto:dollars7allen@gmail.com)
+```bash
+name="Ailun (Allan) Pei"
+role="Backend Software Engineer"
+backend=(Java "Spring Boot" MySQL Redis AWS)
+lab=(WebGL GLSL "Web Audio" MonoGame)
+```
 
-At **Polainco**, I build services that keep orders and inventory in sync across TikTok Shop, web, and retail. My webhook handlers use event IDs to catch retries and check order status changes so late updates can’t undo newer ones.
+I build Java services that keep orders and inventory in sync. My webhook handlers use event IDs to ignore retries and check order status changes so late events can’t undo newer ones.
 
-I studied ceramic sculpture before earning my BS and MS in computer science at **Arizona State University**. In my [WebGL playground](https://dollars7.github.io/WebGL-Shader-Playground/), switch from **Clay** to **Ceramic** to see how a few lines of GLSL change the way a surface catches light.
+I studied **ceramic sculpture** before earning my BS and MS in computer science at **Arizona State University**, where I helped teach shader programming with C# and MonoGame.
 
-## Selected projects
+<a name="projects"></a>
 
-| Project | What it does | Inside the code |
-| :--- | :--- | :--- |
-| [**NoteFlow Agent**](https://github.com/Dollars7/NoteFlow-Agent-Hackathon-2026) | Revises a study plan based on what the learner recalls. Pub/Sub sends longer analyses to a Cloud Run worker. | [Background worker](https://github.com/Dollars7/NoteFlow-Agent-Hackathon-2026/blob/f9d04a01ea4df397948e1057739fc87081197e0d/hackathon-agent/background-worker.mjs#L28-L66) |
-| [**Music Visualizer Studio**](https://github.com/Dollars7/music-visualizer-studio) | Uses `AudioWorklet` to analyze local audio off the UI thread and `MediaRecorder` to export the animation with sound. | [Audio analysis](https://github.com/Dollars7/music-visualizer-studio/blob/81f6e79cf47637f1e67ff039b5d88bf5622b593c/src/audio/worklets/audio-feature-processor.ts#L22-L96) · [Video export](https://github.com/Dollars7/music-visualizer-studio/blob/81f6e79cf47637f1e67ff039b5d88bf5622b593c/src/export/recordVisualization.ts#L53-L68) |
-| [**WebGL Shader Playground**](https://github.com/Dollars7/WebGL-Shader-Playground) | Compares nine GLSL shading models on the same mesh with interactive lighting controls. | [Shader presets](https://github.com/Dollars7/WebGL-Shader-Playground/blob/24287de9cd069a3b7ea74f981304a0c2c0d060aa/src/core/ShaderManager.js#L21-L41) |
-| [**Space Capsule**](https://github.com/Dollars7/dollars7.github.io) | Presents my projects on an animated screen inside a Three.js space capsule. | [Canvas texture](https://github.com/Dollars7/dollars7.github.io/blob/cfd657965ee45f0bcf1bbd58a0616b7d892b6d12/index.html#L1743-L1767) |
+## <samp>$ ls ~/projects</samp>
 
-## Code notes
+<table>
+<tr>
+<td width="50%" valign="top">
+<h3><a href="https://github.com/Dollars7/NoteFlow-Agent-Hackathon-2026">NoteFlow Agent</a></h3>
+<p><code>TypeScript</code> <code>Cloud Run</code> <code>Firestore</code></p>
+<p>Practice feedback reshapes your study plan. Firestore saves each revision, and Pub/Sub sends longer analyses to a worker.</p>
+<samp><a href="https://github.com/Dollars7/NoteFlow-Agent-Hackathon-2026/blob/f9d04a01ea4df397948e1057739fc87081197e0d/hackathon-agent/agent.ts#L152-L175">plan history</a> &nbsp;·&nbsp; <a href="https://github.com/Dollars7/NoteFlow-Agent-Hackathon-2026/blob/f9d04a01ea4df397948e1057739fc87081197e0d/hackathon-agent/background-worker.mjs#L28-L66">worker</a></samp>
+</td>
+<td width="50%" valign="top">
+<h3><a href="https://github.com/Dollars7/WebGL-Shader-Playground">WebGL Shader Playground</a></h3>
+<p><code>WebGL</code> <code>GLSL</code> <code>JavaScript</code></p>
+<p>Compare nine GLSL shaders on the same mesh. Move the light to see how clay, chrome, and pearl reflect it differently.</p>
+<samp><a href="https://dollars7.github.io/WebGL-Shader-Playground/">run demo</a> &nbsp;·&nbsp; <a href="https://github.com/Dollars7/WebGL-Shader-Playground/blob/24287de9cd069a3b7ea74f981304a0c2c0d060aa/src/core/ShaderManager.js#L21-L41">shaders</a></samp>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<h3><a href="https://github.com/Dollars7/music-visualizer-studio">Music Visualizer Studio</a></h3>
+<p><code>React</code> <code>Web Audio</code> <code>Canvas 2D</code></p>
+<p>Turn a local song into a video. AudioWorklet analyzes the sound off the UI thread. MediaRecorder captures the canvas and audio.</p>
+<samp><a href="https://github.com/Dollars7/music-visualizer-studio/blob/81f6e79cf47637f1e67ff039b5d88bf5622b593c/src/audio/worklets/audio-feature-processor.ts#L22-L96">audio</a> &nbsp;·&nbsp; <a href="https://github.com/Dollars7/music-visualizer-studio/blob/81f6e79cf47637f1e67ff039b5d88bf5622b593c/src/export/recordVisualization.ts#L53-L68">export</a></samp>
+</td>
+<td width="50%" valign="top">
+<h3><a href="https://github.com/Dollars7/dollars7.github.io">Space Capsule</a></h3>
+<p><code>Three.js</code> <code>Canvas</code> <code>JavaScript</code></p>
+<p>Explore my portfolio inside a 3D space capsule. I draw the onboard display on a canvas and use it as a live texture.</p>
+<samp><a href="https://dollars7.github.io/">explore</a> &nbsp;·&nbsp; <a href="https://github.com/Dollars7/dollars7.github.io/blob/cfd657965ee45f0bcf1bbd58a0616b7d892b6d12/index.html#L1743-L1767">display</a></samp>
+</td>
+</tr>
+</table>
 
-<details open>
-<summary><strong>NoteFlow Agent · How do I keep a history of plan changes?</strong></summary>
+## <samp>$ diff clay.frag ceramic.frag</samp>
 
-The next session reads the current plan. To preserve its history, I update that document and create a separate revision in the same Firestore batch. Both writes succeed or fail together.
+What makes the same vase look like matte clay or glazed ceramic? In my [shader playground](https://dollars7.github.io/WebGL-Shader-Playground/), select **Vase** and switch from **Clay** to **Ceramic**. Here’s the change to the final color.
+
+```diff
+- gl_FragColor = vec4(toneMap(ambient + diffuse), 1.0);
++ gl_FragColor = vec4(toneMap(ambient + diffuse + specular), 1.0);
+```
+
+The `specular` term adds a highlight that shifts with the viewing angle. Compare [clay.frag](https://github.com/Dollars7/WebGL-Shader-Playground/blob/24287de9cd069a3b7ea74f981304a0c2c0d060aa/src/shaders/clay.frag#L15-L22) and [ceramic.frag](https://github.com/Dollars7/WebGL-Shader-Playground/blob/24287de9cd069a3b7ea74f981304a0c2c0d060aa/src/shaders/ceramic.frag#L15-L33).
+
+## <samp>$ ls ~/notes</samp>
+
+<details>
+<summary><samp>$ cat agent.ts</samp> &nbsp; How do I keep a plan and its history in sync?</summary>
+
+In NoteFlow Agent, I update the current plan and save a new revision in one Firestore batch. Both writes succeed or fail together.
 
 ```ts
 const batch = firestore.batch();
@@ -31,36 +78,25 @@ batch.create(versionRef, payload);
 await batch.commit();
 ```
 
-[Read the persistence code](https://github.com/Dollars7/NoteFlow-Agent-Hackathon-2026/blob/f9d04a01ea4df397948e1057739fc87081197e0d/hackathon-agent/agent.ts#L152-L175)
+[Read the implementation](https://github.com/Dollars7/NoteFlow-Agent-Hackathon-2026/blob/f9d04a01ea4df397948e1057739fc87081197e0d/hackathon-agent/agent.ts#L152-L175)
 
 </details>
 
 <details>
-<summary><strong>Music Visualizer Studio · How do I test onset detection?</strong></summary>
+<summary><samp>$ cat AudioFeatureExtractor.test.ts</samp> &nbsp; How do I test onset detection?</summary>
 
-I feed the analyzer silence followed by two identical frames of a 1 kHz tone. The first frame should trigger an onset. The steady second frame should not trigger another one.
+I feed the analyzer silence and then two identical frames of a 1 kHz tone. Only the first frame of the tone should trigger an onset.
 
-[See the test case](https://github.com/Dollars7/music-visualizer-studio/blob/81f6e79cf47637f1e67ff039b5d88bf5622b593c/src/audio/features/AudioFeatureExtractor.test.ts#L45-L57)
+[Read the test](https://github.com/Dollars7/music-visualizer-studio/blob/81f6e79cf47637f1e67ff039b5d88bf5622b593c/src/audio/features/AudioFeatureExtractor.test.ts#L45-L57)
 
 </details>
 
 <details>
-<summary><strong>WebGL · What makes the ceramic surface look glazed?</strong></summary>
-
-The clay shader uses ambient and diffuse light. The ceramic shader adds a specular highlight that changes with the viewing angle.
-
-```diff
-- gl_FragColor = vec4(toneMap(ambient + diffuse), 1.0);
-+ gl_FragColor = vec4(toneMap(ambient + diffuse + specular), 1.0);
-```
-
-[Clay shader](https://github.com/Dollars7/WebGL-Shader-Playground/blob/24287de9cd069a3b7ea74f981304a0c2c0d060aa/src/shaders/clay.frag#L15-L22) · [Ceramic shader](https://github.com/Dollars7/WebGL-Shader-Playground/blob/24287de9cd069a3b7ea74f981304a0c2c0d060aa/src/shaders/ceramic.frag#L15-L33)
-
-</details>
-
-## More work
+<summary><samp>$ ls ~/lab</samp> &nbsp; More projects</summary>
 
 - [NoteFlow](https://github.com/Dollars7/NoteFlow) · The original Markdown study app. Its [ranking function](https://github.com/Dollars7/NoteFlow/blob/85759e99b52e8c51ecbd834e8a0f329000d139f7/lib/flow-engine.ts#L279-L330) chooses what to review next.
 - [Spherical mesh parameterization](https://github.com/Dollars7/Spherical-Conformal-Parameterization-of-3D-Meshes) · A Python pipeline that maps a closed genus-zero mesh to a sphere by minimizing harmonic energy.
 - [UpsideDown](https://www.youtube.com/watch?v=Z3AwuDivoNo) · Gameplay video of my GameMaker platformer. Switch between light and dark versions of a level to solve puzzles.
 - [Daily Activity Monitor](https://github.com/Dollars7/Daily-Activity-Monitoring-System) · A SwiftUI app for logging activity and summarizing it over a date range.
+
+</details>
