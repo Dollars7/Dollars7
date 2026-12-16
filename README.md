@@ -38,8 +38,7 @@ A held note has no event ID. I compare the spectrum across frames. After silence
 
 </details>
 
-<details>
-<summary><strong>Tests and languages</strong></summary>
+### Tests and languages
 
 December 2026 snapshot of test definitions and application source bytes in these three projects. [Counting method](https://github.com/Dollars7/Dollars7/blob/main/profile_stats.py)
 
@@ -47,7 +46,6 @@ December 2026 snapshot of test definitions and application source bytes in these
   <img src="./tests.svg" width="372" alt="38 test cases in Shader Playground, 13 in NoteFlow Agent and 11 in Music Visualizer.">
   <img src="./languages.svg" width="372" alt="Source by file size. TypeScript 66.2%, CSS 19.2%, JavaScript 11.8%, GLSL 1.7%, HTML 1.1%.">
 </p>
-</details>
 
 <details>
 <summary><strong>How the visuals work</strong></summary>
