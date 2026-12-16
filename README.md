@@ -1,102 +1,58 @@
-<h1 align="center"><samp>allan@tempe:~$ whoami ▍</samp></h1>
+<h1 align="center">Ailun (Allan) Pei</h1>
+<p align="center"><strong>Software Engineer · Backend Systems & Interactive Graphics</strong><br>
+BS & MS in Computer Science, Arizona State University</p>
+<p align="center"><a href="https://www.linkedin.com/in/ailun-pei/"><strong>LinkedIn</strong></a> &nbsp; · &nbsp; <a href="https://dollars7.github.io/"><strong>Interactive portfolio</strong></a></p>
 
-<p align="center">
-  <a href="#projects"><kbd>cd projects</kbd></a> &nbsp;
-  <a href="https://dollars7.github.io/"><kbd>./portfolio</kbd></a> &nbsp;
-  <a href="https://www.linkedin.com/in/ailun-pei/"><kbd>./linkedin</kbd></a> &nbsp;
-  <a href="mailto:dollars7allen@gmail.com"><kbd>./email</kbd></a>
-</p>
+I build Java and Spring Boot services that keep orders and inventory in sync across online and retail stores. I use event IDs to catch duplicate updates and check order status to keep late messages from undoing newer changes.
 
-```bash
-name="Ailun (Allan) Pei"
-role="Backend Software Engineer"
-backend=(Java "Spring Boot" MySQL Redis AWS)
-lab=(WebGL GLSL "Web Audio" MonoGame)
-```
+Outside work, I build tools for studying, making music videos, and exploring how light behaves in 3D. I also helped teach graphics programming at Arizona State University.
 
-I build Java services that keep orders and inventory in sync. My webhook handlers use event IDs to ignore retries and check order status changes so late events can’t undo newer ones.
+## Selected projects
 
-I studied **ceramic sculpture** before earning my BS and MS in computer science at **Arizona State University**, where I helped teach shader programming with C# and MonoGame.
+### [NoteFlow Agent](https://github.com/Dollars7/NoteFlow-Agent-Hackathon-2026) · A study plan that learns from practice
 
-<a name="projects"></a>
+Start with a goal and a set of notes. Try answering a few questions, then see how your answers change the next study session. The app keeps a history of plan changes and sends longer analyses to a background worker.
 
-## <samp>$ ls ~/projects</samp>
+**[Watch the demo](https://www.youtube.com/watch?v=j2gfKoYyCZQ)** &nbsp;·&nbsp; [Architecture diagram](https://github.com/Dollars7/NoteFlow-Agent-Hackathon-2026/blob/main/docs/architecture.png) &nbsp;·&nbsp; [Original NoteFlow](https://github.com/Dollars7/NoteFlow)
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<h3><a href="https://github.com/Dollars7/NoteFlow-Agent-Hackathon-2026">NoteFlow Agent</a></h3>
-<p><code>TypeScript</code> <code>Cloud Run</code> <code>Firestore</code></p>
-<p>Practice feedback reshapes your study plan. Firestore saves each revision, and Pub/Sub sends longer analyses to a worker.</p>
-<samp><a href="https://github.com/Dollars7/NoteFlow-Agent-Hackathon-2026/blob/f9d04a01ea4df397948e1057739fc87081197e0d/hackathon-agent/agent.ts#L152-L175">plan history</a> &nbsp;·&nbsp; <a href="https://github.com/Dollars7/NoteFlow-Agent-Hackathon-2026/blob/f9d04a01ea4df397948e1057739fc87081197e0d/hackathon-agent/background-worker.mjs#L28-L66">worker</a></samp>
-</td>
-<td width="50%" valign="top">
-<h3><a href="https://github.com/Dollars7/WebGL-Shader-Playground">WebGL Shader Playground</a></h3>
-<p><code>WebGL</code> <code>GLSL</code> <code>JavaScript</code></p>
-<p>Compare nine GLSL shaders on the same mesh. Move the light to see how clay, chrome, and pearl reflect it differently.</p>
-<samp><a href="https://dollars7.github.io/WebGL-Shader-Playground/">run demo</a> &nbsp;·&nbsp; <a href="https://github.com/Dollars7/WebGL-Shader-Playground/blob/24287de9cd069a3b7ea74f981304a0c2c0d060aa/src/core/ShaderManager.js#L21-L41">shaders</a></samp>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<h3><a href="https://github.com/Dollars7/music-visualizer-studio">Music Visualizer Studio</a></h3>
-<p><code>React</code> <code>Web Audio</code> <code>Canvas 2D</code></p>
-<p>Turn a local song into a video. AudioWorklet analyzes the sound off the UI thread. MediaRecorder captures the canvas and audio.</p>
-<samp><a href="https://github.com/Dollars7/music-visualizer-studio/blob/81f6e79cf47637f1e67ff039b5d88bf5622b593c/src/audio/worklets/audio-feature-processor.ts#L22-L96">audio</a> &nbsp;·&nbsp; <a href="https://github.com/Dollars7/music-visualizer-studio/blob/81f6e79cf47637f1e67ff039b5d88bf5622b593c/src/export/recordVisualization.ts#L53-L68">export</a></samp>
-</td>
-<td width="50%" valign="top">
-<h3><a href="https://github.com/Dollars7/dollars7.github.io">Space Capsule</a></h3>
-<p><code>Three.js</code> <code>Canvas</code> <code>JavaScript</code></p>
-<p>Explore my portfolio inside a 3D space capsule. I draw the onboard display on a canvas and use it as a live texture.</p>
-<samp><a href="https://dollars7.github.io/">explore</a> &nbsp;·&nbsp; <a href="https://github.com/Dollars7/dollars7.github.io/blob/cfd657965ee45f0bcf1bbd58a0616b7d892b6d12/index.html#L1743-L1767">display</a></samp>
-</td>
-</tr>
-</table>
+### [Music Visualizer Studio](https://github.com/Dollars7/music-visualizer-studio) · Turn a song into a video
 
-## <samp>$ diff clay.frag ceramic.frag</samp>
+Choose a local track and watch the animation react to its sound. Export a video with the original audio, all in your browser. Your music stays on your device.
 
-What makes the same vase look like matte clay or glazed ceramic? In my [shader playground](https://dollars7.github.io/WebGL-Shader-Playground/), select **Vase** and switch from **Clay** to **Ceramic**. Here’s the change to the final color.
+**[How it works](https://github.com/Dollars7/music-visualizer-studio/blob/main/docs/ARCHITECTURE.md)** &nbsp;·&nbsp; [How I test sound detection](https://github.com/Dollars7/music-visualizer-studio/blob/main/src/audio/features/AudioFeatureExtractor.test.ts#L45-L58)
 
-```diff
-- gl_FragColor = vec4(toneMap(ambient + diffuse), 1.0);
-+ gl_FragColor = vec4(toneMap(ambient + diffuse + specular), 1.0);
-```
+### [WebGL Shader Playground](https://github.com/Dollars7/WebGL-Shader-Playground) · One shape, nine ways to light it
 
-The `specular` term adds a highlight that shifts with the viewing angle. Compare [clay.frag](https://github.com/Dollars7/WebGL-Shader-Playground/blob/24287de9cd069a3b7ea74f981304a0c2c0d060aa/src/shaders/clay.frag#L15-L22) and [ceramic.frag](https://github.com/Dollars7/WebGL-Shader-Playground/blob/24287de9cd069a3b7ea74f981304a0c2c0d060aa/src/shaders/ceramic.frag#L15-L33).
+Move the light and switch between chrome reflections, cartoon shading, and a hologram. Keeping the shape fixed makes it easy to see what each shader changes.
 
-## <samp>$ ls ~/notes</samp>
+**[Try the live demo](https://dollars7.github.io/WebGL-Shader-Playground/)** &nbsp;·&nbsp; [Explore the shaders](https://github.com/Dollars7/WebGL-Shader-Playground/tree/main/src/shaders)
+
+## Tools I use
+
+| Area | Technologies |
+| --- | --- |
+| Backend & data | Java, Spring Boot, MySQL, Redis, AWS |
+| Cloud projects | TypeScript, Cloud Run, Firestore, Pub/Sub |
+| Interactive applications | React, Web Audio, Canvas 2D, WebGL, GLSL, Three.js |
 
 <details>
-<summary><samp>$ cat agent.ts</samp> &nbsp; How do I keep a plan and its history in sync?</summary>
+<summary><strong>Engineering notes</strong> · How do I keep a study plan and its history in sync?</summary>
 
-In NoteFlow Agent, I update the current plan and save a new revision in one Firestore batch. Both writes succeed or fail together.
+In NoteFlow Agent, I save the current plan and a new revision in one Firestore batch. If either write fails, neither change takes effect. Longer analyses run separately so the learner can start practicing.
 
-```ts
-const batch = firestore.batch();
-batch.set(currentRef, payload, {merge: true});
-batch.create(versionRef, payload);
-await batch.commit();
-```
-
-[Read the implementation](https://github.com/Dollars7/NoteFlow-Agent-Hackathon-2026/blob/f9d04a01ea4df397948e1057739fc87081197e0d/hackathon-agent/agent.ts#L152-L175)
+[See the two writes](https://github.com/Dollars7/NoteFlow-Agent-Hackathon-2026/blob/main/hackathon-agent/agent.ts#L152-L175) · [Follow a background job](https://github.com/Dollars7/NoteFlow-Agent-Hackathon-2026/blob/main/hackathon-agent/background-worker.mjs#L28-L76)
 
 </details>
 
 <details>
-<summary><samp>$ cat AudioFeatureExtractor.test.ts</samp> &nbsp; How do I test onset detection?</summary>
+<summary><strong>Engineering notes</strong> · How does the animation follow the music?</summary>
 
-I feed the analyzer silence and then two identical frames of a 1 kHz tone. Only the first frame of the tone should trigger an onset.
+The browser’s analyser drives the frequency bars. An AudioWorklet measures the signal in overlapping 2,048-sample windows, advancing 1,024 samples at a time. The renderer uses those measurements to adjust the bars as each sound begins.
 
-[Read the test](https://github.com/Dollars7/music-visualizer-studio/blob/81f6e79cf47637f1e67ff039b5d88bf5622b593c/src/audio/features/AudioFeatureExtractor.test.ts#L45-L57)
+I separated the signal analysis from the browser player. To test the difference between a new note and a sustained one, I feed the extractor silence followed by two identical frames of a 1 kHz tone. Only the first tone frame should trigger an onset.
 
-</details>
-
-<details>
-<summary><samp>$ ls ~/lab</samp> &nbsp; More projects</summary>
-
-- [NoteFlow](https://github.com/Dollars7/NoteFlow) · The original Markdown study app. Its [ranking function](https://github.com/Dollars7/NoteFlow/blob/85759e99b52e8c51ecbd834e8a0f329000d139f7/lib/flow-engine.ts#L279-L330) chooses what to review next.
-- [Spherical mesh parameterization](https://github.com/Dollars7/Spherical-Conformal-Parameterization-of-3D-Meshes) · A Python pipeline that maps a closed genus-zero mesh to a sphere by minimizing harmonic energy.
-- [UpsideDown](https://www.youtube.com/watch?v=Z3AwuDivoNo) · Gameplay video of my GameMaker platformer. Switch between light and dark versions of a level to solve puzzles.
-- [Daily Activity Monitor](https://github.com/Dollars7/Daily-Activity-Monitoring-System) · A SwiftUI app for logging activity and summarizing it over a date range.
+[Audio processing](https://github.com/Dollars7/music-visualizer-studio/blob/main/src/audio/worklets/audio-feature-processor.ts) · [Drawing the bars](https://github.com/Dollars7/music-visualizer-studio/blob/main/src/audio/VisualizerEngine.ts#L262-L296) · [Recording audio and video](https://github.com/Dollars7/music-visualizer-studio/blob/main/src/export/recordVisualization.ts#L45-L68)
 
 </details>
+
+**More work** &nbsp;·&nbsp; [3D portfolio](https://github.com/Dollars7/dollars7.github.io) &nbsp;·&nbsp; [Mesh parameterization](https://github.com/Dollars7/Spherical-Conformal-Parameterization-of-3D-Meshes) &nbsp;·&nbsp; [UpsideDown gameplay](https://www.youtube.com/watch?v=Z3AwuDivoNo) &nbsp;·&nbsp; [Daily Activity Monitor](https://github.com/Dollars7/Daily-Activity-Monitoring-System)
