@@ -1,4 +1,4 @@
-// Signal × Orbit | Two GitHub Gist pins cut from one continuous animation.
+// allan | Signal × Orbit | Two GitHub Gist pins cut from one continuous animation.
 // Node 20+, npm install --no-save @napi-rs/canvas@0.1.100, FFmpeg 7 on PATH.
 // Run node motion.cjs. Add --preview to also write a full-width proof.
 // This is generative art. The signal is synthetic.
@@ -6,7 +6,7 @@ const {createCanvas}=require('@napi-rs/canvas')
 const {spawnSync}=require('node:child_process')
 const {join}=require('node:path')
 const {sin,cos,PI,sqrt,max,min,pow,hypot,atan2,abs}=Math
-const TAU=PI*2,W=1280,H=166,Y=H/2,T=120,fps=20,C=960
+const TAU=PI*2,W=1280,H=166,Y=H/2,T=160,fps=20,C=960
 const ok=(x)=>max(0,min(1,x))
 const dot=(g,x,y,r,c)=>{
   g.beginPath();g.arc(x,y,r,0,TAU);g.fillStyle=c;g.fill()
@@ -25,7 +25,7 @@ function stage(g){
 }
 function line(g,points,w,color){
   g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y))
-  g.lineWidth=w;g.lineCap='round';g.strokeStyle=color;g.stroke()
+  g.lineWidth=w;g.lineJoin='round';g.lineCap='round';g.strokeStyle=color;g.stroke()
 }
 // Orthographic rim lighting based on the Fresnel term in the shader project.
 // The light orbits and the material stays still. Reinhard white point is 3.
@@ -61,18 +61,57 @@ function tangent(a,dist){
   const k=dist/hypot(u-x,v-y)
   return [x+(u-x)*k,y+(v-y)*k]
 }
+// One pen stroke, from the signal through five hand-drawn lowercase letters
+// to the near side of the orbit. Each row holds two controls and an endpoint.
+const strokes = [
+  [ 30,83,  45, 54,  77,84], [106,112,115,106,148,80],
+  // a
+  [166, 65,186, 60,193,79], [188, 53,146, 71,138,101],
+  [129,136,176,112,198,67], [192, 83,165,142,215,108],
+  // ll
+  [253, 82,295, 20,270,24], [248, 28,211,153,271,108],
+  [309, 82,351, 20,326,24], [304, 28,269,147,325,109],
+  // a
+  [345, 95,378, 47,396,78], [389, 53,348, 73,341,101],
+  [333,136,377,112,401,67], [395, 83,372,143,419,108],
+  // n
+  [431, 99,441, 76,448,68], [443, 84,436,101,430,117],
+  [446, 87,487, 45,482,81], [480, 95,454,137,503,109],
+  // terminal flourish returns to a horizontal line before the cut
+  [522, 98,541, 53,566,69], [583, 80,590,83,610,83]
+]
+function signature(){
+  let prev=[0,Y]
+  const pen=[[0,Y,1]]
+  for(let i=0;i<strokes.length;i++){
+    const [x1,y1,x2,y2,x,y]=strokes[i]
+    for(let j=1;j<=50;j++)pen.push([...cubic(prev,[x1,y1],[x2,y2],[x,y],j/50),1])
+    prev=[x,y]
+  }
+  return pen
+}
+// Secondary strands bloom only on the lead-in and exit, leaving the name clear.
+function strands(g,main,t){
+  for(const side of [0,1]){
+    const p=side?main.slice(-101):main.slice(0,101)
+    for(let j=-8;j<=8;j++){
+      if(!j)continue
+      const ribbon=p.map(([x,y],i)=>{
+        const u=i/100,k=sin(PI*u)**2
+        return [x+k*j*.95,y+k*j*(2.3+.65*sin(t*TAU+u*PI+side*PI+j*.08))]
+      })
+      line(g,ribbon,1.3,j<0?'#397af19b':'#1bb6f987')
+    }
+  }
+}
+
 // Build one world-space curve. The two edges at x=640 always have a
 // horizontal tangent, even when the browser starts the two files apart.
 function route(t){
   const start=2.47,end=.68-TAU
-  const wave=(u,j=0)=>{
-    const amp=sin(PI*u)**2
-    const p=TAU*2.52*u-.82+.32*sin(t*TAU)+j*.094
-    return [610*u,Y+amp*(46*sin(p)+7*sin(2*p+.4)+3*sin(TAU*t+j*.2)),1]
-  }
   const entry=u=>[...cubic([670,Y],[734,Y],tangent(start,-67),ring(start),u),1]
   const exit=u=>[...cubic(ring(end).slice(0,2),tangent(end,56),[1206,Y],[W,Y],u),1]
-  const main=sample(460,u=>wave(u)),bridge=[[670,Y,1],...sample(120,entry).slice(1)]
+  const main=signature(),bridge=[[670,Y,1],...sample(120,entry).slice(1)]
   const circle=sample(820,u=>ring(blend(start,end,u)))
   const tail=sample(135,exit)
   const points=[...main,...bridge,...circle.slice(1),...tail.slice(1)]
@@ -96,11 +135,11 @@ function route(t){
     return points[i].map((v,k)=>blend(v,points[j][k],u))
   }
   const origin=lengths[main.length+48]
-  const marks=[76,159,240,315,405,main.length+91,...[78,166,318,491,664,756].map(n=>main.length+bridge.length+n),points.length-57]
-  return {at,origin,total,wave,main,bridge,tail,marks:marks.map(i=>lengths[i])}
+  const marks=[53,339,439,962,main.length+91,...[78,166,318,491,664,756].map(n=>main.length+bridge.length+n),points.length-57]
+  return {at,origin,total,main,bridge,tail,marks:marks.map(i=>lengths[i])}
 }
 function draw(g,t){
-  const {at,origin,total,wave,main,bridge,tail,marks}=route(t)
+  const {at,origin,total,main,bridge,tail,marks}=route(t)
   const head=origin+total*t
   stage(g)
   glow(g,310,Y,248,'#103885b2')
@@ -112,13 +151,11 @@ function draw(g,t){
     line(g,p,9,'#0bcefd28')
     line(g,p,5,'#26caff49')
   }
-  for(let j=-12;j<=12;j++){
-    if(!j)continue
-    const fade=1-abs(j)/14
-    const ribbon=sample(300,u=>wave(u,j))
-    line(g,ribbon,1.2,j<0?`rgba(67,116,255,${.16+fade*.49})`:`rgba(0,215,251,${.12+fade*.49})`)
-  }
-  line(g,track,2.75,'#82faff')
+  strands(g,main,t)
+  const ink=g.createLinearGradient(100,0,540,0)
+  for(const [pos,c] of [[0,'#83faff'],[.3,'#9afcff'],[.58,'#9fc2ff'],[.79,'#b6dfff'],[1,'#82faff']])
+    ink.addColorStop(pos,c)
+  line(g,track,4.35,ink)
   line(g,tail,2.75,'#82faff')
   // Two passes let both rings and trail disappear behind the planet.
   for(const front of [false,true]){
@@ -142,9 +179,9 @@ function draw(g,t){
       }
     }
     for(let k=23;k>=0;k--){
-      const s=head-13*k,[x,y,z]=at(s),[xx,yy]=at(s+1)
+      const s=head-11.5*k,[x,y,z]=at(s),[xx,yy]=at(s+1)
       if((z>=0)!==front)continue
-      const angle=atan2(yy-y,xx-x+(xx-x< -W/2 ? W : 0)),size=k===0?20:13.7-k*.39
+      const angle=atan2(yy-y,xx-x+(xx-x< -W/2 ? W : 0)),size=(k===0?19:12-k*.34)*(1-.28*ok((x-75)/65)*ok((570-x)/66))
       for(const px of [x,x-W,x+W]){
         if(px< -24||px>W+24)continue
         g.save();g.translate(px,y);g.rotate(angle)
