@@ -1,12 +1,12 @@
-// Signal & Orbit | Original mathematical loops for the GitHub profile.
+// Signal × Orbit | Two GitHub Gist pins cut from one continuous animation.
 // Node 20+, npm install --no-save @napi-rs/canvas@0.1.100, FFmpeg 7 on PATH.
-// Run node motion.cjs. Use --pair for one combined GIF.
-// This is generative artwork, not a recording or a contribution history.
+// Run node motion.cjs. Add --preview to also write a full-width proof.
+// This is generative art. The signal is synthetic.
 const {createCanvas}=require('@napi-rs/canvas')
 const {spawnSync}=require('node:child_process')
 const {join}=require('node:path')
-const {sin,cos,PI,exp,sqrt,max,min,pow,hypot,atan2}=Math
-const TAU=PI*2,W=640,H=166,Y=H/2,T=80,fps=20
+const {sin,cos,PI,sqrt,max,min,pow,hypot,atan2,abs}=Math
+const TAU=PI*2,W=1280,H=166,Y=H/2,T=120,fps=20,C=960
 const ok=(x)=>max(0,min(1,x))
 const dot=(g,x,y,r,c)=>{
   g.beginPath();g.arc(x,y,r,0,TAU);g.fillStyle=c;g.fill()
@@ -27,45 +27,6 @@ function line(g,points,w,color){
   g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y))
   g.lineWidth=w;g.lineCap='round';g.strokeStyle=color;g.stroke()
 }
-function snake(g,path,at,spacing,show){
-  // Evaluate the trail in path coordinates. Depth testing keeps the orbit behind the sphere.
-  for(let k=20;k>=0;k--){
-    const u=at-k*spacing,[x,y,z]=path(u),[xx,yy]=path(u+.0002)
-    if(!show(z))continue
-    const angle=atan2(yy-y,xx-x),size=k===0?18:13-k*.39
-    g.save();g.translate(x,y);g.rotate(angle)
-    if(!k)glow(g,0,0,22,'#56fff986')
-    g.fillStyle=k===0?'#b9fff1':`hsl(${170+k*3},96%,${70-k*1.4}%)`
-    g.beginPath();g.roundRect(-size*.5,-size*.5,size,size,k===0?6:2.1);g.fill()
-    if(!k){dot(g,3,-4,1.85,'#08254d');dot(g,3,4,1.85,'#08254d')}
-    g.restore()
-  }
-}
-function signal(g,t){
-  stage(g)
-  const a=t*TAU
-  // 1 kHz at 48 kHz is 48 samples per cycle. Render an artistic phase sweep.
-  const w=(u,phase=0)=>{
-    const beats=sin(PI*u)**2, envelope=beats**.82
-    const angle=TAU*3*u-a+phase
-    return [u*W,Y+envelope*(44*sin(angle)+10*sin(2*angle+a*2)+8*sin(a+phase)),1]
-  }
-  glow(g,W/2,Y,207,'#113a8990')
-  for(let j=-12;j<=12;j++){
-    const fade=1-Math.abs(j)/14,points=[]
-    for(let i=0;i<=320;i++)points.push(w(i/320,j*.107))
-    line(g,points,j===0?2.8:1.25,j===0?'#89f9ff':j<0?`rgba(64,115,255,${.20+fade*.52})`:`rgba(0,209,251,${.11+fade*.47})`)
-  }
-  for(const u of [.14,.32,.5,.68,.86]){
-    const [x,y]=w(u),dt=(t-u+1)%1,r=ok(dt*1.9)
-    if(dt>.55){glow(g,x,y,13,'#ffc65675');dot(g,x,y,4*r,'#ffd97c')}
-    if(dt<.08){
-      g.save();g.globalAlpha=1-dt/.08;g.strokeStyle='#fff7bc';g.lineWidth=2
-      g.beginPath();g.arc(x,y,5+dt*253,0,TAU);g.stroke();g.restore()
-    }
-  }
-  snake(g,u=>w(u-Math.floor(u)),t,.017,()=>true)
-}
 // Orthographic rim lighting based on the Fresnel term in the shader project.
 // The light orbits and the material stays still. Reinhard white point is 3.
 function shade(g,t){
@@ -83,48 +44,135 @@ function shade(g,t){
     for(let n=0;n<3;n++)p[ix+n]=Math.round(255*tone(colors[n]))
     p[ix+3]=255*ok((1-sqrt(d))*r)
   }
-  ctx.putImageData(image,0,0);g.drawImage(layer,(W-size)/2,(H-size)/2)
+  ctx.putImageData(image,0,0);g.drawImage(layer,C-size/2,(H-size)/2)
 }
-function orbit(g,t){
-  t=(t+.8)%1
-  stage(g);glow(g,W/2,Y,155,'#1649b6ae')
-  const a=TAU*t,tilt=-.22+.055*sin(a)
-  const ellipse=(u,r,angle=tilt)=>{
-    const x=r*cos(TAU*u),z=r*sin(TAU*u),y=.165*z
-    return [W/2+x*cos(angle)-y*sin(angle),Y+x*sin(angle)+y*cos(angle),z]
+const sample=(n,f)=>Array.from({length:n+1},(_,i)=>f(i/n))
+const blend=(a,b,t)=>a+(b-a)*t
+function cubic(p,q,r,s,t){
+  return p.map((v,i)=>v*(1-t)**3+3*q[i]*(1-t)**2*t+3*r[i]*(1-t)*t*t+s[i]*t**3)
+}
+const tilt=-.222, radius=192
+function ring(a,r=radius,b=tilt){
+  const x=r*cos(a),z=r*sin(a),y=.165*z
+  return [C+x*cos(b)-y*sin(b),Y+x*sin(b)+y*cos(b),z]
+}
+function tangent(a,dist){
+  const [x,y]=ring(a),[u,v]=ring(a-.001)
+  const k=dist/hypot(u-x,v-y)
+  return [x+(u-x)*k,y+(v-y)*k]
+}
+// Build one world-space curve. The two edges at x=640 always have a
+// horizontal tangent, even when the browser starts the two files apart.
+function route(t){
+  const start=2.47,end=.68-TAU
+  const wave=(u,j=0)=>{
+    const amp=sin(PI*u)**2
+    const p=TAU*2.52*u-.82+.32*sin(t*TAU)+j*.094
+    return [610*u,Y+amp*(46*sin(p)+7*sin(2*p+.4)+3*sin(TAU*t+j*.2)),1]
   }
-  for(let side=0;side<2;side++){
-    if(side)shade(g,t)
-    for(let i=-6;i<=6;i++){
-      const points=[]
-      for(let j=0;j<=160;j++)points.push(ellipse((1-side)*.5+j/320,189+i*6,tilt+i*.006))
-      line(g,points,i===0?2.4:1,i===0?'#7ae9ff':`rgba(54,142,255,${.62-Math.abs(i)*.062})`)
+  const entry=u=>[...cubic([670,Y],[734,Y],tangent(start,-67),ring(start),u),1]
+  const exit=u=>[...cubic(ring(end).slice(0,2),tangent(end,56),[1206,Y],[W,Y],u),1]
+  const main=sample(460,u=>wave(u)),bridge=[[670,Y,1],...sample(120,entry).slice(1)]
+  const circle=sample(820,u=>ring(blend(start,end,u)))
+  const tail=sample(135,exit)
+  const points=[...main,...bridge,...circle.slice(1),...tail.slice(1)]
+  const lengths=[0]
+  // Distance along the projected path, with a little extra travel in depth.
+  for(let i=1;i<points.length;i++){
+    const [x,y,z]=points[i], [xx,yy,zz]=points[i-1]
+    const dz=i>main.length+bridge.length && i<main.length+bridge.length+circle.length-1 ? z-zz : 0
+    lengths.push(lengths[i-1]+hypot(x-xx,y-yy,.14*dz))
+  }
+  const total=lengths.at(-1)
+  function at(s){
+    s=(s%total+total)%total
+    let i=0,j=lengths.length-1
+    while(j-i>1){
+      const m=(i+j)>>1
+      if(lengths[m]>s) j=m
+      else i=m
     }
-    for(const u of [.08,.25,.42,.57,.75,.92]){
-      const [x,y,z]=ellipse(u,189),delta=(t-u+1)%1
-      if(+(z>=0)!==side||delta<.43) continue
-      glow(g,x,y,11,'#ffd05790');dot(g,x,y,4,'#ffd97c')
+    const u=(s-lengths[i])/(lengths[j]-lengths[i])
+    return points[i].map((v,k)=>blend(v,points[j][k],u))
+  }
+  const origin=lengths[main.length+48]
+  const marks=[76,159,240,315,405,main.length+91,...[78,166,318,491,664,756].map(n=>main.length+bridge.length+n),points.length-57]
+  return {at,origin,total,wave,main,bridge,tail,marks:marks.map(i=>lengths[i])}
+}
+function draw(g,t){
+  const {at,origin,total,wave,main,bridge,tail,marks}=route(t)
+  const head=origin+total*t
+  stage(g)
+  glow(g,310,Y,248,'#103885b2')
+  glow(g,W/2,Y,175,'#074b7960')
+  glow(g,C,Y,176,'#164dbc9f')
+  const track=[...main,...bridge]
+  for(const p of [track,tail]){
+    line(g,p,19,'#1976ff10')
+    line(g,p,9,'#0bcefd28')
+    line(g,p,5,'#26caff49')
+  }
+  for(let j=-12;j<=12;j++){
+    if(!j)continue
+    const fade=1-abs(j)/14
+    const ribbon=sample(300,u=>wave(u,j))
+    line(g,ribbon,1.2,j<0?`rgba(67,116,255,${.16+fade*.49})`:`rgba(0,215,251,${.12+fade*.49})`)
+  }
+  line(g,track,2.75,'#82faff')
+  line(g,tail,2.75,'#82faff')
+  // Two passes let both rings and trail disappear behind the planet.
+  for(const front of [false,true]){
+    if(front)shade(g,(t+.87)%1)
+    for(let j=-7;j<=7;j++){
+      const p=sample(200,u=>ring(PI*(u+(front?0:1)),radius+j*5.8,tilt+.0055*j))
+      if(!j)line(g,p,7,'#28bcff33')
+      line(g,p,j?1:2.7,j?`rgba(61,145,255,${.64-abs(j)*.061})`:'#86f6ff')
     }
-    snake(g,u=>ellipse(u,189),t,.0105,z=>+(z>=0)===side)
+    for(const s of marks){
+      const [x,y,z]=at(s),dt=(head-s+total)%total
+      if((z>=0)!==front)continue
+      if(dt>315){
+        const f=ok((dt-315)/75)
+        glow(g,x,y,15*f,'#ffbe477d')
+        dot(g,x,y,4.35*f,'#ffcb66')
+        dot(g,x-.5,y-.6,2.15*f,'#fff2a4')
+      }else if(dt<92){
+        g.save();g.globalAlpha=1-dt/92;g.strokeStyle='#fff7bc';g.lineWidth=2
+        g.beginPath();g.arc(x,y,5+dt*.16,0,TAU);g.stroke();g.restore()
+      }
+    }
+    for(let k=23;k>=0;k--){
+      const s=head-13*k,[x,y,z]=at(s),[xx,yy]=at(s+1)
+      if((z>=0)!==front)continue
+      const angle=atan2(yy-y,xx-x+(xx-x< -W/2 ? W : 0)),size=k===0?20:13.7-k*.39
+      for(const px of [x,x-W,x+W]){
+        if(px< -24||px>W+24)continue
+        g.save();g.translate(px,y);g.rotate(angle)
+        if(!k)glow(g,0,0,24,'#56fff9ab')
+        g.fillStyle=k===0?'#c1fff0':`hsl(${168+k*2.9},96%,${72-k*1.3}%)`
+        g.beginPath();g.roundRect(-size*.5,-size*.5,size,size,k===0?6:2.4);g.fill()
+        if(!k){dot(g,3.5,-4,2.1,'#08254d');dot(g,3.5,4,2.1,'#08254d')}
+        g.restore()
+      }
+    }
   }
 }
-function encode(name,draw,width=W){
-  const canvas=createCanvas(width,H),g=canvas.getContext('2d'),frames=[]
-  for(let frame=0;frame<T;frame++){
-    draw(g,(frame/T+.35)%1);frames.push(canvas.toBuffer('image/png'))
-  }
-  const args=['-hide_banner','-loglevel','error','-y','-f','image2pipe','-framerate',String(fps),
-    '-vcodec','png','-i','pipe:0','-filter_complex',
-    '[0:v]scale=iw*0.65:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=112:stats_mode=full[pal];[b][pal]paletteuse=dither=none:diff_mode=rectangle',
-    '-loop','0',join(__dirname,name+'.gif')]
-  const result=spawnSync('ffmpeg',args,{input:Buffer.concat(frames)})
-  if(result.error||result.status!==0)throw result.error||new Error(result.stderr.toString())
+// Quantize once, then cut. Each panel has the same palette and frame timing.
+const canvas=createCanvas(W,H),g=canvas.getContext('2d'),frames=[]
+for(let i=0;i<T;i++){
+  draw(g,i/T)
+  frames.push(canvas.toBuffer('image/png'))
 }
-if(process.argv.includes('--pair')){
-  encode('signal-orbit',(g,t)=>{
-    signal(g,t);g.save();g.translate(W,0);orbit(g,t);g.restore()
-  },2*W)
-}else{
-  encode('signal',signal)
-  encode('orbit',orbit)
-}
+const proof=process.argv.includes('--preview')
+const filter=[
+  '[0:v]scale=832:108:flags=lanczos,split[a][b]',
+  '[a]palettegen=max_colors=240:stats_mode=full[pal]',
+  '[b][pal]paletteuse=dither=none:diff_mode=rectangle,split='+(proof?'3[l][r][all]':'2[l][r]'),
+  '[l]crop=416:108:0:0[left]','[r]crop=416:108:416:0[right]'
+].join(';')
+const output=(label,file)=>['-map','['+label+']','-loop','0',join(__dirname,file+'.gif')]
+const args=['-hide_banner','-loglevel','error','-y','-f','image2pipe','-framerate',String(fps),
+  '-vcodec','png','-i','pipe:0','-filter_complex',filter,
+  ...output('left','signal'),...output('right','orbit'),...(proof?output('all','signal-orbit'):[])]
+const result=spawnSync('ffmpeg',args,{input:Buffer.concat(frames)})
+if(result.error||result.status!==0)throw result.error||new Error(result.stderr.toString())

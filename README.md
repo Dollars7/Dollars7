@@ -54,13 +54,6 @@ December 2026 snapshot of test definitions and application source bytes in these
 
 [Project cards](./cards.mjs) · The NoteFlow diagram traces two paths through the system. The lighting study evaluates the shader equations on a sphere. The audio plots show 144 samples from each test frame.
 
-[Signal and Orbit](./motion.cjs) · Two code-generated loops. A pixel snake follows a wave in one and moves in front of and behind a rim-lit sphere in the other.
-
 </details>
 
 **More work** &nbsp; [3D mesh mapping](https://github.com/Dollars7/Spherical-Conformal-Parameterization-of-3D-Meshes) · [Swift activity tracker](https://github.com/Dollars7/Daily-Activity-Monitoring-System) · [UpsideDown gameplay](https://www.youtube.com/watch?v=Z3AwuDivoNo)
-
-<p align="center">
-  <a href="https://gist.github.com/Dollars7/1c63a034ae7cda3bba5b5f2aca992efb"><img src="./signal.gif" width="49%" alt="Signal. A blue pixel snake follows the peaks of a wave."></a>
-  <a href="https://gist.github.com/Dollars7/be9ae2168e07d6630d15b9d355c301c3"><img src="./orbit.gif" width="49%" alt="Orbit. A blue pixel snake winds around a rim-lit sphere."></a>
-</p>
