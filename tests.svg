@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="372" height="190"
+    viewBox="0 0 372 190" role="img" aria-labelledby="title desc">
+<title id="title">Tests by project</title>
+<desc id="desc">Shader Playground 38, NoteFlow Agent 13, Music Visualizer 11</desc>
+<!-- WebGL-Shader-Playground@24287de9cd069a3b7ea74f981304a0c2c0d060aa NoteFlow-Agent-Hackathon-2026@f9d04a01ea4df397948e1057739fc87081197e0d music-visualizer-studio@81f6e79cf47637f1e67ff039b5d88bf5622b593c -->
+<style>
+  text { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #233454 }
+  .heading { font-size: 17px; font-weight: 700; fill: #112b4c }
+  .value { font-weight: 600; font-variant-numeric: tabular-nums }
+  .note { font-size: 12px; fill: #536880 }
+  .panel { fill: #f8faff; stroke: #d9e2ef }
+  .track { fill: #e2eaf5 }
+  @media (prefers-color-scheme: dark) {
+    text, .heading { fill: #e4edff }
+    .note { fill: #a8bad1 }
+    .panel { fill: #131d2c; stroke: #30405a }
+    .track { fill: #273855 }
+  }
+</style>
+<rect class="panel" x=".5" y="3.5" width="371" height="183" rx="14"/>
+<text x="21" y="34" class="heading" text-anchor="start">Tests by project</text>
+<path transform="translate(20 73)" d="M1 5 9 1 17 5 17 14 9 18 1 14Z M1 5 9 9 17 5 M9 9V18" stroke="#0ca89b" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="47" y="87" class="" text-anchor="start">Shader Playground</text>
+<rect class="track" x="184" y="78" width="133" height="8" rx="4"/>
+<rect fill="#0ca89b" x="184" y="78" width="133.00" height="8" rx="4"/>
+<text x="350" y="87" class="value" text-anchor="end">38</text>
+<path transform="translate(20 108)" d="M3 1H12L16 5V17H3Z M6 7H10 M6 11L8 13 13 8" stroke="#4888f4" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="47" y="122" class="" text-anchor="start">NoteFlow Agent</text>
+<rect class="track" x="184" y="113" width="133" height="8" rx="4"/>
+<rect fill="#4888f4" x="184" y="113" width="45.50" height="8" rx="4"/>
+<text x="350" y="122" class="value" text-anchor="end">13</text>
+<path transform="translate(20 143)" d="M1 7V11 M5 4V14 M9 1V17 M13 5V13 M17 7V11" stroke="#9766df" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="47" y="157" class="" text-anchor="start">Music Visualizer</text>
+<rect class="track" x="184" y="148" width="133" height="8" rx="4"/>
+<rect fill="#9766df" x="184" y="148" width="38.50" height="8" rx="4"/>
+<text x="350" y="157" class="value" text-anchor="end">11</text>
+<text x="21" y="55" class="note" text-anchor="start">62 test cases across 3 repositories</text>
+</svg>
