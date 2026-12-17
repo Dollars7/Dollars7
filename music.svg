@@ -6,7 +6,7 @@
 <text x="28" y="66" font-size="27" fill="#0b393b" font-weight="700" letter-spacing="-.68">Music Visualizer Studio</text>
 <text x="28" y="93" font-size="16.5" fill="#27595c" font-weight="400" >How do you detect a note just once?</text>
 <path d="M28 128h11m-5 -5 5 5 -5 5" fill="none" stroke="#006a61" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
-<text x="49" y="133" font-size="15" fill="#006a61" font-weight="700" >Read the 1 kHz test</text>
+<text x="49" y="133" font-size="15" fill="#006a61" font-weight="700" >View project</text>
 <g transform="translate(444 15)">
 <rect x="1" y="9" width="118" height="111" rx="13" fill="#ffffff" stroke="#b4dedb"/>
 <text x="60" y="32" font-size="14" fill="#2a6267" font-weight="700" text-anchor="middle">Silence</text>
