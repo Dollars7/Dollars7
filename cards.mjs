@@ -114,7 +114,7 @@ const cards=[
    action:'Switch shaders',desc:'Phong, Fresnel and toon shading compared on identical spheres with the same light.',
    color:['#0b1531','#142e57','#ffffff','#c0d3f5','#79e0fc','#213f68'],draw:shaders},
   {id:'music',name:'Music Visualizer Studio',category:'AUDIO ENGINEERING',subtitle:'How do you detect a note just once?',
-   action:'Read the 1 kHz test',desc:'The detector flags the start of the first tone after silence and ignores an identical repeated frame.',
+   action:'View project',desc:'The detector flags the start of the first tone after silence and ignores an identical repeated frame.',
    color:['#e9fbf7','#d1f3ee','#0b393b','#27595c','#006a61','#b5e7dd'],draw:audio},
 ]
 for(const [i,c] of cards.entries()){
