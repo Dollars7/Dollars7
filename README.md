@@ -16,18 +16,18 @@ At **Arizona State University**, I earned my BS and MS in computer science and h
   <img width="100%" src="./shaders.svg" alt="Try WebGL Shader Playground. Compare Phong, Fresnel and toon shading on the same shape, with six more modes to explore.">
 </picture></a></p>
 
-<p><a href="https://github.com/Dollars7/music-visualizer-studio/blob/main/src/audio/features/AudioFeatureExtractor.test.ts#L45-L58"><picture>
+<p><a href="https://github.com/Dollars7/music-visualizer-studio"><picture>
   <source media="(max-width: 620px), (min-width: 768px) and (max-width: 980px)" srcset="./music-small.svg">
-  <img width="100%" src="./music.svg" alt="Read the Music Visualizer Studio test. Of three frames, silence, a 1 kHz tone and the identical tone, only the middle frame triggers a new onset.">
+  <img width="100%" src="./music.svg" alt="Open Music Visualizer Studio. Of three frames, silence, a 1 kHz tone and the identical tone, only the middle frame triggers a new onset.">
 </picture></a></p>
 
 ### Engineering notes
 
 | Project | Design choice | Code |
 | :--- | :--- | :--- |
-| [**NoteFlow Agent**](https://github.com/Dollars7/NoteFlow-Agent-Hackathon-2026) | Save the plan and its revision in one Firestore batch. Queue longer analyses so learners can start right away. | [Batch](https://github.com/Dollars7/NoteFlow-Agent-Hackathon-2026/blob/main/hackathon-agent/agent.ts#L152-L168) · [Worker](https://github.com/Dollars7/NoteFlow-Agent-Hackathon-2026/blob/main/hackathon-agent/background-worker.mjs#L27-L60) |
+| [**NoteFlow Agent**](https://github.com/Dollars7/NoteFlow/tree/upgrade/reliable-agent-worker) | Save the plan and its revision in one Firestore batch. Queue longer analyses so learners can start right away. | [Batch](https://github.com/Dollars7/NoteFlow/blob/upgrade/reliable-agent-worker/hackathon-agent/agent.ts#L152-L168) · [Worker](https://github.com/Dollars7/NoteFlow/blob/upgrade/reliable-agent-worker/hackathon-agent/reliable-analysis.mjs#L30-L49) |
 | [**WebGL Shader Playground**](https://github.com/Dollars7/WebGL-Shader-Playground) | Compare nine GLSL shaders on the same mesh. Test the geometry separately to catch invalid triangles. | [Shaders](https://github.com/Dollars7/WebGL-Shader-Playground/tree/main/src/shaders) · [Tests](https://github.com/Dollars7/WebGL-Shader-Playground/blob/main/src/geometry/Geometry.test.js#L35-L62) |
-| [**Music Visualizer Studio**](https://github.com/Dollars7/music-visualizer-studio) | Analyze audio in an AudioWorklet so the UI thread can draw the spectrum with Canvas 2D. | [Worklet](https://github.com/Dollars7/music-visualizer-studio/blob/main/src/audio/worklets/audio-feature-processor.ts) · [Export](https://github.com/Dollars7/music-visualizer-studio/blob/main/src/export/recordVisualization.ts#L45-L68) |
+| [**Music Visualizer Studio**](https://github.com/Dollars7/music-visualizer-studio) | Analyze audio in an AudioWorklet so the UI thread can draw the spectrum with Canvas 2D. | [1 kHz test](https://github.com/Dollars7/music-visualizer-studio/blob/main/src/audio/features/AudioFeatureExtractor.test.ts#L45-L58) · [Worklet](https://github.com/Dollars7/music-visualizer-studio/blob/main/src/audio/worklets/audio-feature-processor.ts) · [Export](https://github.com/Dollars7/music-visualizer-studio/blob/main/src/export/recordVisualization.ts#L45-L68) |
 
 <details>
 <summary><strong>When is an event really new?</strong> &nbsp; Orders and audio</summary>
